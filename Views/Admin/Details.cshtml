@@ -1,0 +1,57 @@
+﻿@model EmployeePortal.Models.Employee
+
+@{
+    ViewData["Title"] = "Employee Details";
+}
+
+<div class="container mt-4">
+    <h2 class="text-primary mb-4">Employee Details</h2>
+
+    <div class="card shadow-sm mb-4">
+        <div class="card-body row">
+            <div class="col-md-3 text-center">
+                @if (!string.IsNullOrEmpty(Model.ProfileImagePath))
+                {
+                    <img src="~/uploads/@Model.ProfileImagePath" class="img-thumbnail rounded-circle mb-2" width="150" height="150" />
+                }
+                else
+                {
+                    <div class="text-muted">No Profile Image</div>
+                }
+            </div>
+
+            <div class="col-md-9">
+                <dl class="row">
+                    <dt class="col-sm-4">Full Name</dt>
+                    <dd class="col-sm-8">@Model.FullName</dd>
+
+                    <dt class="col-sm-4">Email</dt>
+                    <dd class="col-sm-8">@Model.Email</dd>
+
+                    <dt class="col-sm-4">Designation</dt>
+                    <dd class="col-sm-8">@Model.Designation</dd>
+
+                    <dt class="col-sm-4">Department</dt>
+                    <dd class="col-sm-8">@Model.Department</dd>
+                </dl>
+            </div>
+        </div>
+    </div>
+
+    <div class="mb-3">
+        <a asp-action="Edit" asp-route-id="@Model?.Id" class="btn btn-warning me-2">Edit</a>
+        <a asp-action="Index" class="btn btn-secondary">Back to List</a>
+    </div>
+
+    <hr class="my-4" />
+
+    <h4 class="text-success mb-3">Upload Document</h4>
+    <form asp-action="UploadDocument" asp-controller="Admin" method="post" enctype="multipart/form-data" class="p-4 bg-light rounded shadow-sm">
+        <input type="hidden" name="employeeId" value="@Model.Id" />
+        <div class="mb-3">
+            <label for="document" class="form-label">Choose Document</label>
+            <input type="file" name="document" class="form-control" id="document" />
+        </div>
+        <button type="submit" class="btn btn-primary">Upload</button>
+    </form>
+</div>
